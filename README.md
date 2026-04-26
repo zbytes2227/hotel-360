@@ -1,168 +1,183 @@
-# 📊 Prime360 – Business Management Dashboard
+# Hotel 360 - Hotel Management CRM System
 
-A modern **all-in-one business management system** designed to manage **orders, customers, products, payments, and transactions** with real-time insights.
-Built for **small to medium businesses** to simplify daily operations and financial tracking.
+Hotel 360 is a production-oriented hotel CRM built with **Next.js + MongoDB** to manage room operations, guest records, bookings, billing, and occupancy visibility in one place.
 
-🌐 **Main Website:** [https://prime360.store/](https://prime360.store/)
-🌐 **Project Deployed at :** [https://prime360crm.vercel.app/]
+## Overview
 
----
+Hotel 360 transforms a generic CRM flow into a hotel-first workflow:
+- Room inventory and real-time availability
+- Guest/customer profile and stay history
+- Conflict-safe booking management (prevents double booking)
+- Auto-calculated billing with services, tax, and payment status
+- Visual date-wise room availability dashboard
+- Admin/staff access control
 
+## Core Features
 
-<img width="1920" height="924" alt="image" src="https://github.com/user-attachments/assets/91494d44-468c-424a-bc84-b599832391eb" />
+### 1. Room Management
+- Add, edit, and delete rooms
+- Room fields: room number, type, price per night, capacity, floor, amenities
+- Live room status: `vacant`, `reserved`, `occupied`
 
+### 2. Customer Management
+- Add and manage guest profiles
+- Store contact details and ID proof information
+- Track stay/booking history per customer
+- Search and filter guests
 
-## ✨ Features
+### 3. Booking Management
+- Create booking by assigning customer + room + dates
+- Set check-in/check-out and guest count
+- Add optional services and notes
+- **Date overlap validation to prevent double booking**
 
-### Dashboard
+### 4. Billing System
+- Auto-generated bill per booking
+- Includes:
+  - Room charges (based on nights)
+  - Additional services
+  - Tax
+  - Total, paid amount, balance due
+- Payment status support: `unpaid`, `partial`, `paid`
+- One-click **PDF Bill** generation from billing screen
 
-* Real-time business analytics
-* Total Orders, Sales, Profits & Transactions overview
-* Recent orders & top-selling products
-* Customer and outstanding balance insights
+### 5. Availability Dashboard
+- Date-range visual grid by room
+- Color coding:
+  - Green = Vacant
+  - Yellow = Reserved
+  - Red = Occupied
+- Quickly identify room occupancy by day
 
-### Order Management
+### 6. Admin Dashboard + Roles
+- Occupancy and room utilization stats
+- Revenue, pending collection, bookings summary
+- Upcoming check-outs and recent bookings
+- Role-aware access for admin/staff
 
-* Create new orders with ease
-* Apply tax and discounts dynamically
-* Partial & full payment handling
-* Order status tracking (Pending / Paid)
-* Edit orders anytime
+## Tech Stack
 
-### Customer Management
+- **Frontend:** Next.js (App Router)
+- **Backend:** Next.js API routes (Node.js)
+- **Database:** MongoDB with Mongoose
+- **Styling:** Tailwind CSS
+- **Auth:** JWT + cookie-based session
+- **PDF:** PDFKit
 
-* Store customer details (name, contact, address)
-* Track outstanding balances per customer
-* View latest customers and order history
-
-###  Product Management
-
-* Add and manage products
-* Stock tracking with low-stock alerts
-* Revenue-based product insights
-
-###  Finance & Transactions
-
-* Cash & online payment tracking
-* Transaction history with filters
-* Outstanding and refund visibility
-* Payment reference linking with orders
-
-### 👤 User Management
-
-* Role-based access (Admin / Staff – extendable)
-* Secure user control for businesses
-
----
-
-## 🖼️ Screenshots
-
-### Dashboard Overview
-<img width="1920" height="924" alt="image" src="https://github.com/user-attachments/assets/91494d44-468c-424a-bc84-b599832391eb" />
-
-
-### Create New Order
-<img width="1920" height="924" alt="image" src="https://github.com/user-attachments/assets/eab91c0f-3ccb-4809-9a5f-46c67c713858" />
-
-
-### Orders List
-<img width="1920" height="924" alt="image" src="https://github.com/user-attachments/assets/c45569e1-1186-4175-9b2d-3d4b890641e6" />
-
-
-### Transactions & Finance
-<img width="1920" height="924" alt="image" src="https://github.com/user-attachments/assets/77d0536d-5a15-444a-96dd-330871f8e17c" />
-
-### Users Management
-<img width="1920" height="924" alt="image" src="https://github.com/user-attachments/assets/757431c7-cf30-4a9e-ac61-599d1a3d0717" />
-<img width="1920" height="924" alt="image" src="https://github.com/user-attachments/assets/fe66b75e-054b-4b04-a3a2-565eda1160d1" />
-
-
-> 📌 *Screenshots show the real working UI of the Prime360 admin panel.*
-
----
-
-## 🛠️ Tech Stack
-
-* **Frontend:** Modern UI (React / Next.js based)
-* **Backend:** API-driven architecture NODEJS.
-* **Database:** MongoDB
-* **UI/UX:** Clean, minimal & responsive design
-* **Authentication:** Role-based access system
- 
----
-
-## 🚀 Getting Started
-
-### 1️⃣ Clone the repository
+## Project Structure
 
 ```bash
-git clone https://github.com/your-username/prime360-dashboard.git
-cd prime360-dashboard
+app/
+  admin/
+    dashboard/
+    rooms/
+    customers/
+    bookings/
+    billing/
+    availability/
+pages/api/
+  auth.js
+  login.js
+  rooms.js
+  customers.js
+  bookings.js
+  billing.js
+  availability.js
+  dashboard.js
+  bill.js
+model/
+  Room.js
+  Customer.js
+  Booking.js
+  StaffUser.js
+utils/
+  hotel.js
+middleware/
+  mongoose.js
 ```
 
-### 2️⃣ Install dependencies
+## Getting Started
+
+### 1. Clone
+
+```bash
+git clone https://github.com/your-username/hotel360.git
+cd hotel360
+```
+
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3️⃣ Run the development server
+### 3. Configure environment
+
+Use the template:
+
+```bash
+cp .env.example .env
+```
+
+Update `.env` values for your system (MongoDB URI, JWT secrets, admin credentials).
+
+### 4. Run development server
 
 ```bash
 npm run dev
 ```
 
-### 4️⃣ Open in browser
+Open: `http://localhost:3000`
 
+### 5. Build for production
+
+```bash
+npm run build
+npm start
 ```
-http://localhost:3000
-```
+
+## Environment Variables
+
+See [`.env.example`](./.env.example). Required keys:
+- `DB`
+- `ADMIN_USERNAME`
+- `ADMIN_PASSWORD`
+- `ADMIN_EMAIL`
+- `JWT_TOKEN_ADMIN`
+- `JWT_TOKEN_STAFF`
+- `NEXT_PUBLIC_BRAND_NAME`
+- `NEXT_PUBLIC_COMPANY_NAME`
+- `NEXT_PUBLIC_CURRENCY`
+
+## API Highlights
+
+- `GET/POST/PUT/DELETE /api/rooms`
+- `GET/POST/PUT/DELETE /api/customers`
+- `GET/POST/PUT/PATCH/DELETE /api/bookings`
+- `GET/PATCH /api/billing`
+- `GET /api/availability`
+- `GET /api/dashboard`
+- `POST /api/bill` (Generate booking PDF bill)
+
+## Security Notes
+
+- JWT-based auth cookies
+- Rate limiting on login
+- Role-based feature access
+- Conflict checks for booking creation/update
+
+## Roadmap Ideas
+
+- Multi-property support
+- Advanced calendar interactions (drag/drop bookings)
+- Payment gateway integration
+- Email/WhatsApp invoice delivery
+- Audit logs and activity timeline
+
+## Contributing
+
+Contributions are welcome. Please open an issue or PR with a clear description of the problem/improvement.
 
 ---
 
-## 📌 Use Cases
-
-* Retail stores
-* Service-based businesses
-* Pathology labs & clinics
-* Small enterprises needing billing + analytics
-* Freelancers managing multiple clients
-
----
-
-## 🔒 Security & Reliability
-
-* Structured role-based access
-* Secure order & transaction handling
-* Data consistency between orders & payments
-
----
-
-## 📈 Future Enhancements
-
-* Online payment gateway integration
-* Invoice & bill PDF export
-* GST-compliant billing
-* Sales & profit charts
-* Multi-store support
-* Mobile app version
-
----
-
-## 🤝 Contribution
-
-Contributions are welcome!
-Feel free to open issues or submit pull requests for improvements.
-
----
-
-## 📬 Contact & Product
-
-🌐 Website: [https://prime360.store/](https://prime360.store/)
-📧 For business inquiries or demos, visit the website.
-
----
-
-### ⭐ If you like this project, don’t forget to star the repository!
-
-Made by Ujjwal : https://www.linkedin.com/in/ujjwal-kushwaha-zbyte/
+If this project helps your team, consider starring the repo.
