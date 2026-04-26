@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+:root {
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --line: #e2e8f0;
+  --primary: #0f172a;
+  --primary-contrast: #ffffff;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.16), transparent 40%),
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.12), transparent 35%),
+    #f1f5f9;
+}
+
+.modern-page {
+  min-height: 100vh;
+  background: transparent;
+}
+
+.modern-panel {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  box-shadow: 0 6px 30px rgba(15, 23, 42, 0.07);
+}
+
+.modern-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.modern-subtitle {
+  font-size: 0.93rem;
+  color: #64748b;
+}
+
+.modern-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.modern-input {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #d0d9e5;
+  background: #ffffff;
+  padding: 0.58rem 0.72rem;
+  font-size: 0.9rem;
+  color: #0f172a;
+  transition: all 0.2s ease;
+}
+
+.modern-input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+.modern-btn-primary {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.58rem 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.modern-btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.modern-btn-secondary {
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.8rem;
+}
+
+.modern-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.modern-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #334155;
+  background: #f8fafc;
+  border-bottom: 1px solid #dbe2ea;
+  padding: 0.6rem;
+}
+
+.modern-table td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.6rem;
+}
+
+
+/* LOGIN PAGE NAV ETC */
+.polymorph-shadow {
+  box-shadow: 8px 8px 16px rgba(108, 87, 229, 0.132),
+    -8px -8px 16px rgba(85, 51, 186, 0.032);
+  /* border-radius: 1rem; */
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(15px);
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+
+  100% {
+    transform: translateX(300%) skewX(-12deg);
+  }
+}
+
+.animate-shine {
+  animation: shine 2.5s infinite;
+}
+
+
+/* ADMIN/USERS CSSS */
+/* globals.css */
+
+.input-field {
+  @apply border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition;
+}
+
+.input-field:disabled {
+  @apply bg-gray-100 cursor-not-allowed;
+}
+
+.checkbox {
+  @apply w-4 h-4 cursor-pointer text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded;
+}
+
+.btn-primary {
+  @apply bg-indigo-600 text-white px-4 py-2 rounded shadow hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply bg-gray-200 text-gray-700 px-4 py-2 rounded shadow hover:bg-gray-300 transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+
+
+/* scrollbar */
+/* Scrollbar width */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Scrollbar track */
+::-webkit-scrollbar-track {
+  background: #f0f4ff;
+  /* very light indigo/gray background */
+  border-radius: 10px;
+}
+
+/* Scrollbar thumb */
+::-webkit-scrollbar-thumb {
+  background-color: #6366f1;
+  /* Indigo-500 */
+  border-radius: 10px;
+  border: 2px solid #f0f4ff;
+  /* adds some padding around thumb */
+}
+
+/* Hover effect for thumb */
+::-webkit-scrollbar-thumb:hover {
+  background-color: #4f46e5;
+  /* Indigo-600 */
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+
+/* New Order Page:  */
+.modern-suggestions {
+  max-height: 220px;
+  overflow-y: auto;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 0;
+  margin-top: 8px;
+  transition: all 0.3s ease;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+.modern-suggestions::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modern-suggestions::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+}
+
+.modern-suggestion-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 15px;
+  color: #333;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.modern-suggestion-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.input {
+  padding: 0.5rem;
+  border: 2px solid transparent;
+  border-color: #0806412f;
+  /* Tailwind blue-500 */
+  border-radius: 0.5rem;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #3b82f6;
+  /* Tailwind blue-500 */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.662);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.suggestions>div {
+  background: #fff;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  transition: background 0.2s;
+}
+
+.suggestions>div:hover {
+  background: #f0f0f0;
+}
+ 
